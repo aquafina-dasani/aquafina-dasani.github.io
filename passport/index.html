@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy birthday</title>
+    <meta name="robots" content="noindex">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="gifts.css">
+</head>
+<body>
+    <main class="passport" id="passport">
+
+        <!-- LEFT PAGE: shows the back of the page she just turned.
+            To use your own faded art, add data-back-art="art/your-file.png" to any page below
+            (for example <section class="page" data-back-art="art/cat.png" ...>). -->
+        <aside class="back-page" id="back-page" aria-hidden="true">
+            <canvas class="back-art"></canvas>
+            <img class="back-art" alt="" hidden>
+        </aside>
+
+        <!-- cover page -->
+        <section class="page cover is-current" aria-labelledby="cover-title" data-back-art="./art/back1.png">
+            <div class="crest" aria-hidden="true">*</div>
+            <h1 id="cover-title">Passport</h1>
+            <p>Birthday Travels</p>
+            <p class="small" style="color: var(--cover-text); opacity: .7;">Birthday edition</p>
+            <button type="button" id="start">Click to start</button>
+        </section>
+
+        <!-- id page -->
+        <section class="page" aria-labelledby="bearer-title" data-back-art="./art/back2.png">
+            <h2 id="bearer-title">Bearer</h2>
+            <div class="bearer-top">
+                <div class="photo" aria-label="Photo placeholder"><img src="photos/portrait2.png" alt="Picture of Francine heh"></div>
+                <dl class="fields" style="margin:0">
+                <div class="field"><dt>Surname</dt><dd>Lorem</dd></div>
+                <div class="field"><dt>Given names</dt><dd>Francine</dd></div>
+                <div class="field"><dt>Date of birth</dt><dd>16 Dec 2005</dd></div>
+                </dl>
+            </div>
+            <dl class="bearer-info">
+                <div class="field"><dt>Species</dt><dd>Bumpkin</dd></div>
+                <div class="field"><dt>Place of issue</dt><dd>Canada</dd></div>
+                <div class="field"><dt>Date of issue</dt><dd>16 Dec 2026</dd></div>
+                <div class="field"><dt>Valid until</dt><dd>Forever</dd></div>
+            </dl>
+            <div class="mrz" aria-hidden="true">
+                P&lt;HBD&lt;&lt;&lt;&lt;FRANCINE&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+                0001&lt;&lt;HAPPYBIRTHDAY&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+            </div>
+        </section>
+
+        <!-- notes and instructions page -->
+        <section class="page" aria-labelledby="notes-title" data-back-art="./art/back3.png">
+            <h2 id="notes-title">Notes</h2>
+            <p class="small">Issuing authority</p>
+            <p class="note">You have to finish EACH stamp before moving onto the next page. Sound on is better, so you should give that a try.</p>
+            <hr class="rule">
+            <p class="small">Not valid without photos of memories, thoughts of good music, or chicken (and Moomoo).</p>
+            <div class="signature">
+                <div class="sig-line">Nicholas Cao</div>
+                <p class="small">Signed by the issuing authority</p>
+            </div>
+        </section>
+
+        <!-- stamp: guess the location -->
+        <section class="page" data-stamp="photos" aria-labelledby="photos-title" data-back-art="./art/back4.png">
+            <h2 id="photos-title">Where was this?</h2>
+            <p class="small">Stamp 1 of 4</p>
+            <div class="game-area">
+                <div class="collage-stack">
+                    <button type="button" class="pile" id="open-quiz" aria-label="Start the photo quiz">
+                    <svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true">
+                        <rect x="12" y="10" width="40" height="44" fill="#f3ecd9" stroke="#2a2622" stroke-width="3"/>
+                        <rect x="17" y="15" width="30" height="24" fill="#2b3a55"/>
+                        <text x="32" y="35" text-anchor="middle" font-size="20" font-family="monospace" fill="#e8e0cc">?</text>
+                        <path d="M20 46 H44" stroke="#2a2622" stroke-width="3"/>
+                    </svg>
+                    <span>Start the quiz</span>
+                    </button>
+                    <button type="button" class="complete">Finish (testing only)</button>
+                </div>
+            </div>
+            <div class="stamp-slot"><span>stamp</span><div class="stamp-mark" aria-hidden="true">PLACES<br>DONE</div></div>
+        </section>
+
+        <!-- stamp: guess the moment -->
+        <section class="page" data-stamp="music" aria-labelledby="music-title" data-back-art="./art/back5.png">
+            <h2 id="music-title">Name that moment</h2>
+            <p class="small">Stamp 2 of 4</p>
+            <div class="game-area">
+                <div class="collage-stack">
+                    <button type="button" class="pile" id="open-moments" aria-label="Start the moment quiz">
+                    <svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true">
+                        <rect x="12" y="10" width="40" height="44" fill="#f3ecd9" stroke="#2a2622" stroke-width="3"/>
+                        <rect x="17" y="15" width="30" height="24" fill="#2b3a55"/>
+                        <text x="32" y="35" text-anchor="middle" font-size="20" font-family="monospace" fill="#e8e0cc">?</text>
+                        <path d="M20 46 H44" stroke="#2a2622" stroke-width="3"/>
+                    </svg>
+                    <span>Start the quiz</span>
+                    </button>
+                    <button type="button" class="complete">Finish (testing only)</button>
+                </div>
+            </div>
+            <div class="stamp-slot"><span>stamp</span><div class="stamp-mark" aria-hidden="true">MEMORIES<br>DONE</div></div>
+        </section>
+
+        <!-- stamp: open gifts -->
+        <section class="page" data-stamp="gift" aria-labelledby="gift-title" data-back-art="./art/back6.png">
+            <h2 id="gift-title">Your gift</h2>
+            <p class="small">Stamp 3 of 4</p>
+            <div class="game-area">
+                <div class="collage-stack">
+                    <button type="button" class="pile" id="open-gifts" aria-label="Open your gifts">
+                    <svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true">
+                        <rect x="10" y="26" width="44" height="28" fill="#a8483a" stroke="#2a2622" stroke-width="3"/>
+                        <rect x="7" y="18" width="50" height="12" fill="#c9645a" stroke="#2a2622" stroke-width="3"/>
+                        <rect x="29" y="18" width="6" height="36" fill="#f3ecd9"/>
+                        <path d="M32 18 C22 4 11 12 21 18 Z M32 18 C42 4 53 12 43 18 Z" fill="#f3ecd9" stroke="#2a2622" stroke-width="2.5"/>
+                    </svg>
+                    <span>Open your gifts</span>
+                    </button>
+                    <button type="button" class="complete">Finish (testing only)</button>
+                </div>
+            </div>
+            <div class="stamp-slot"><span>stamp</span><div class="stamp-mark" aria-hidden="true">GIFT<br>OPENED</div></div>
+        </section>
+
+        <!-- stamp: collage -->
+        <section class="page" data-stamp="collage" aria-labelledby="collage-title" data-back-art="./art/back7.png">
+            <h2 id="collage-title">Our collage</h2>
+            <p class="small">Stamp 4 of 4</p>
+            <div class="game-area">
+                <div class="collage-stack">
+                    <!-- open collage btn -->
+                <button type="button" class="pile" id="open-collage" aria-label="Open our collage">
+                    <svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true">
+                        <rect x="10" y="14" width="38" height="30" fill="#e8e0cc" stroke="#2a2622" stroke-width="3" transform="rotate(-10 29 29)"/>
+                        <rect x="16" y="18" width="38" height="30" fill="#e8e0cc" stroke="#2a2622" stroke-width="3" transform="rotate(6 35 33)"/>
+                        <rect x="14" y="22" width="38" height="30" fill="#f3ecd9" stroke="#2a2622" stroke-width="3"/>
+                        <circle cx="25" cy="31" r="4" fill="#a8483a"/>
+                        <path d="M16 50 L28 38 L35 45 L40 41 L50 50 Z" fill="#2b3a55"/>
+                    </svg>
+                    <span>Open collage</span>
+                </button><br>
+                <!-- complete collage -->
+                <!-- <button type="button" class="complete">Finish (testing only)</button>   -->
+                </div>
+            </div>
+            <div class="stamp-slot"><span>stamp</span><div class="stamp-mark" aria-hidden="true">ALL<br>STAMPED</div></div>
+        </section>
+
+        <!-- final letter page -->
+        <section class="page" aria-labelledby="letter-title">
+            <h2 id="letter-title">One more thing</h2>
+            <hr class="rule">
+            <!-- nick put your note here -->
+            <p class="note">
+                Happy birthday Francine! 
+                <br><br>
+                I hope you are having a good birthday and that you're getting all the gifts you want! 
+                I'm excited to have many more shared birthday celebrations together!
+                I'm excited to come back to Vancouver because we get to go out and have good eats and go see a pretty viewpoint and maybe take some pictures there to remember the day. 
+                Maybe some ice cream too for the ice cream cake part? YAY!
+                <br><br>
+                with love,
+            <div class="signature">
+                <div class="sig-line">Nick</div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="controls" id="controls" aria-label="Page navigation" hidden>
+        <button type="button" id="prev">Back</button>
+        <span id="indicator"></span>
+        <button type="button" id="next">Next</button>
+    </nav>
+    <p id="status" role="status"></p>
+
+    <!-- collage popup -->
+    <dialog id="collage-dialog" aria-label="Our collage">
+        <img src="photos/collage.png" alt="A scrapbook collage of our photos together" width="1280" height="720">
+        <button type="button" id="close-collage">Close</button>
+    </dialog>
+
+    <!-- location quiz popup -->
+    <dialog id="quiz-dialog" class="quiz" aria-label="Photo quiz">
+        <div class="quiz-photo"><img alt=""></div>
+        <div class="quiz-body">
+            <p class="quiz-progress small"></p>
+            <h2 class="quiz-clue"></h2>
+            <fieldset class="quiz-answers"><legend class="sr-only">Choose an answer</legend></fieldset>
+            <p class="quiz-note"></p>
+            <div class="quiz-buttons">
+                <button type="button" class="quiz-confirm">Confirm</button>
+                <button type="button" class="quiz-close">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- guess the moment popup -->
+    <dialog id="moment-dialog" class="quiz" aria-label="Moment quiz">
+        <div class="quiz-photo"><img alt=""></div>
+        <div class="quiz-body">
+            <p class="quiz-progress small"></p>
+            <h2 class="quiz-clue"></h2>
+            <fieldset class="quiz-answers"><legend class="sr-only">Choose an answer</legend></fieldset>
+            <p class="quiz-note"></p>
+            <div class="quiz-buttons">
+                <button type="button" class="quiz-confirm">Confirm</button>
+                <button type="button" class="quiz-close">Close</button>
+            </div>
+        </div>
+    </dialog>
+
+
+    <dialog id="gift-dialog" class="gifts" aria-label="Your gifts">
+        <button type="button" class="gift-close">Close</button>
+        <div class="gift-stage"><div class="gift-row"></div></div>
+        <div class="gift-caption" aria-live="polite">
+            <p class="gift-hint"></p>
+            <div class="gift-detail">
+            <h2 class="gift-title"></h2>
+            <p class="gift-message"></p>
+            <button type="button" class="gift-take">Take it</button>
+            </div>
+        </div>
+    </dialog>
+
+<script src="questions.js"></script>
+<script src="gifts-data.js"></script>
+<script src="script.js"></script>
+<script src="gifts.js"></script>
+
+</body>
+</html>
